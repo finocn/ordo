@@ -398,7 +398,9 @@ async function cmdEdit(store: Store, args: string[]): Promise<Reply> {
   const desc = pick(opts, '--desc', '--description');
   if (desc !== undefined) { patch.description = desc; touched = true; }
 
-  if (!touched) return { text: '', markup: editMenu(id) };
+  if (!touched) {
+    return { text: `📝 Что изменить в задаче <b>#${id}</b>?`, markup: editMenu(id) };
+  }
   const task = await store.editTask(id, patch);
   const card = await taskCard(store, task, { full: true });
   return { text: `✏️ Задача обновлена\n\n${card.text}`, markup: card.markup };

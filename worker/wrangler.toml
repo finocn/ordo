@@ -1,0 +1,30 @@
+name = "ordo"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[vars]
+# Не секреты: настройки по умолчанию.
+ORDO_TZ = "Europe/Moscow"
+ORDO_DUE_TIME = "18:00"
+REMINDER_BEFORE = "1d"
+REMINDER_NAG_INTERVAL = "12h"
+REMINDER_POSTPONE_RECHECK = "1d"
+
+# Секреты задаются через `wrangler secret put`:
+#   TELEGRAM_BOT_TOKEN   — токен бота от @BotFather
+#   TELEGRAM_CHAT_ID     — разрешённые chat_id (через запятую), он же получатель напоминаний
+#   WEBHOOK_SECRET       — секрет для Telegram webhook и /setup
+#   DASHBOARD_KEY        — пароль для веб-дашборда
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ordo"
+database_id = "b7ebadcb-2f3a-439e-9f95-41902db77150"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["* * * * *"]

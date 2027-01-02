@@ -1,0 +1,20 @@
+{
+  "name": "ordo-worker",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Ordo — планировщик задач на Cloudflare Workers + D1 + Telegram",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply ordo --local",
+    "db:migrate:remote": "wrangler d1 migrations apply ordo --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260101.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^4.0.0"
+  }
+}
